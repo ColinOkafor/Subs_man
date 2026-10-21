@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         
         // Register your custom alias here
         $middleware->alias([
-            'admin' => IsAdmin::class,
+            'is_admin' => IsAdmin::class,
         ]);
 
     })

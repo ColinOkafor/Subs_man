@@ -19,7 +19,7 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('totalUsers', 'logs'));
     }
 
-    // F7.2 - User Management
+    // F7.2 - User Management 
     public function users()
     {
         $users = User::paginate(15);

@@ -6,6 +6,8 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
 
 class IsAdmin
 {
@@ -16,8 +18,8 @@ class IsAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $adminEmail    = config('app.admin_email');
-        $adminPassword = config('app.admin_password');
+        $adminEmail    = env('ADMIN_EMAIL');
+        $adminPassword = env('ADMIN_PASSWORD');
 
         if (
             Auth::check() &&
