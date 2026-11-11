@@ -79,7 +79,7 @@ class SubscriptionController extends Controller
         }
 
         // Tab filtering
-        $tab = $request->get('tab', 'saved');
+        $tab = $request->get('tab', 'due');
         if ($tab === 'due') {
             $query->whereNotNull('next_billing_date')
                 ->whereBetween('next_billing_date', [now()->toDateString(), now()->addDays(7)->toDateString()]);

@@ -34,17 +34,17 @@
         </div>
 
         {{-- Tabs --}}
-        @php $tab = request('tab', 'saved'); @endphp
+        @php $tab = request('tab', 'due'); @endphp
         <div class="flex border-b border-gray-200 mb-5">
-            <a href="{{ route('subscriptions.index', array_merge(request()->query(), ['tab' => 'saved'])) }}"
-               class="px-5 py-2.5 text-sm font-semibold border-b-2 transition
-                      {{ $tab === 'saved' ? 'border-orange-500 text-orange-500' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
-                Subs Saved
-            </a>
-            <a href="{{ route('subscriptions.index', array_merge(request()->query(), ['tab' => 'due'])) }}"
-               class="px-5 py-2.5 text-sm font-semibold border-b-2 transition
-                      {{ $tab === 'due' ? 'border-orange-500 text-orange-500' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
+           <a href="{{ route('subscriptions.index', array_merge(request()->query(), ['tab' => 'due'])) }}"
+            class="px-5 py-2.5 text-sm font-semibold border-b-2 transition
+                    {{ $tab === 'due' ? 'border-orange-500 text-orange-500' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
                 Subs Due
+            </a>
+            <a href="{{ route('subscriptions.index', array_merge(request()->query(), ['tab' => 'saved'])) }}"
+            class="px-5 py-2.5 text-sm font-semibold border-b-2 transition
+                    {{ $tab === 'saved' ? 'border-orange-500 text-orange-500' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
+                Subs Saved
             </a>
         </div>
 
