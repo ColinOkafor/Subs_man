@@ -1,8 +1,16 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
+use App\Jobs\SendReminderEmail;
+use App\Models\Subscription;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::call(function () {
+    $tomorrow = now()->addDay()->toDateString();
+
+    Subscription::with('user')
+        ->where('next_billing_date', $tomorrow)
+        ->where('status', 'active')
+        ->each(function ($subscription) {
+            SendReminderEmail::dispatch($subscription);
+        });
+})->daily();

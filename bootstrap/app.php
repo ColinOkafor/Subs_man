@@ -17,8 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // Register your custom alias here
         $middleware->alias([
             'is_admin' => IsAdmin::class,
-        ]);
 
+        ]);
+        // remove before deploying on render
+        $middleware->validateCsrfTokens(except: [
+            'login',
+            'subscriptions',
+            'subscriptions/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
