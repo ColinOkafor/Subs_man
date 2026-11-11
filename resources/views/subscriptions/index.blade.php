@@ -70,23 +70,32 @@
         @else
             <ul class="space-y-2">
                 @foreach ($subscriptions as $sub)
-                    <li class="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:border-orange-300 transition">
-                        <div class="flex-1 min-w-0">
-                            <div class="font-semibold text-gray-900 text-sm truncate">{{ $sub->name }}</div>
-                            <div class="text-xs text-gray-500 mt-0.5">
-                                {{ ucfirst($sub->billing_cycle) }}
-                                @if ($sub->category) · {{ $sub->category }} @endif
-                                @if ($tab === 'due' && $sub->next_billing_date)
-                                    · Due {{ $sub->next_billing_date->diffForHumans() }}
-                                @endif
-                            </div>
+              <li class="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:border-orange-300 transition">
+                    @if ($tab === 'due')
+                        <form method="POST" action="{{ route('subscriptions.destroy', $sub) }}" class="flex-shrink-0">
+                            @csrf
+                            @method('DELETE')
+                           <button type="button" onclick="this.classList.add('bg-orange-500','border-orange-500'); setTimeout(() => this.closest('form').submit(), 300)"
+                                class="w-5 h-5 rounded-full border-2 border-gray-300 hover:border-orange-500 cursor-pointer transition flex-shrink-0 bg-white">
+                           </button>
+                        </form>
+                    @endif
+                    <div class="flex-1 min-w-0">
+                        <div class="font-semibold text-gray-900 text-sm truncate">{{ $sub->name }}</div>
+                        <div class="text-xs text-gray-500 mt-0.5">
+                            {{ ucfirst($sub->billing_cycle) }}
+                            @if ($sub->category) · {{ $sub->category }} @endif
+                            @if ($tab === 'due' && $sub->next_billing_date)
+                                · Due {{ $sub->next_billing_date->diffForHumans() }}
+                            @endif
                         </div>
-                        <div class="flex items-center gap-3 flex-shrink-0">
-                            <span class="font-bold text-gray-900 text-sm">${{ number_format($sub->cost, 2) }}</span>
-                            <a href="{{ route('subscriptions.edit', $sub) }}"
-                               class="text-sm text-orange-500 hover:text-orange-600 font-semibold">Edit</a>
-                        </div>
-                    </li>
+                    </div>
+                    <div class="flex items-center gap-3 flex-shrink-0">
+                        <span class="font-bold text-gray-900 text-sm">${{ number_format($sub->cost, 2) }}</span>
+                        <a href="{{ route('subscriptions.edit', $sub) }}"
+                        class="text-sm text-orange-500 hover:text-orange-600 font-semibold">Edit</a>
+                    </div>
+                </li>
                 @endforeach
             </ul>
 
