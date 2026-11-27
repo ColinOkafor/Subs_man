@@ -12,8 +12,7 @@
             <div class="flex justify-between h-16">
                 <!-- Logo -->
                 <div class="flex items-center">
-                    <span class="text-xl font-bold text-blue-600">Subs Man</span>
-                </div>
+                    <span class="text-xl font-bold text-orange-500">SubsMan</span>                </div>
                 
                 <!-- Dynamic Navigation Menu Placeholder (The Component version of yield) -->
                 <div class="flex items-center gap-4">

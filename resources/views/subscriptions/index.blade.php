@@ -70,26 +70,47 @@
         @else
             <ul class="space-y-2">
                 @foreach ($subscriptions as $sub)
-              <li class="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-200 shadow-sm hover:border-orange-300 transition">
+                <li class="flex items-center gap-3 p-4 bg-white rounded-xl border shadow-sm transition
+                    {{ $tab === 'due'
+                        ? 'border-l-4 border-l-orange-400 border-gray-200 hover:border-l-orange-500'
+                        : 'border-gray-200 hover:border-orange-300' }}">
+
                     @if ($tab === 'due')
                         <form method="POST" action="{{ route('subscriptions.destroy', $sub) }}" class="flex-shrink-0">
                             @csrf
                             @method('DELETE')
-                           <button type="button" onclick="this.classList.add('bg-orange-500','border-orange-500'); setTimeout(() => this.closest('form').submit(), 300)"
+                            <button type="button"
+                                onclick="this.classList.add('bg-orange-500','border-orange-500'); setTimeout(() => this.closest('form').submit(), 300)"
                                 class="w-5 h-5 rounded-full border-2 border-gray-300 hover:border-orange-500 cursor-pointer transition flex-shrink-0 bg-white">
-                           </button>
+                            </button>
                         </form>
                     @endif
+
                     <div class="flex-1 min-w-0">
-                        <div class="font-semibold text-gray-900 text-sm truncate">{{ $sub->name }}</div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <div class="font-semibold text-gray-900 text-sm truncate">{{ $sub->name }}</div>
+                            @if ($tab === 'due' && $sub->next_billing_date)
+                            @php
+                                $today = now()->startOfDay();
+                                $billingDay = $sub->next_billing_date->copy()->startOfDay();
+                                $daysLeft = (int) $today->diffInDays($billingDay, false);
+                                $dueTime = $sub->next_billing_date->copy()->endOfDay()->format('g:ia');
+                            @endphp
+                            @if ($daysLeft <= 0)
+                                <span class="text-xs font-semibold bg-red-100 text-red-600 px-2 py-0.5 rounded-full">Due by {{ $dueTime }} today</span>
+                            @elseif ($daysLeft === 1)
+                                <span class="text-xs font-semibold bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">Due by {{ $dueTime }} tomorrow</span>
+                            @else
+                                <span class="text-xs font-semibold bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full">Due {{ $sub->next_billing_date->format('M j') }}</span>
+                            @endif
+                        @endif
+                        </div>
                         <div class="text-xs text-gray-500 mt-0.5">
                             {{ ucfirst($sub->billing_cycle) }}
                             @if ($sub->category) · {{ $sub->category }} @endif
-                            @if ($tab === 'due' && $sub->next_billing_date)
-                                · Due {{ $sub->next_billing_date->diffForHumans() }}
-                            @endif
                         </div>
                     </div>
+
                     <div class="flex items-center gap-3 flex-shrink-0">
                         <span class="font-bold text-gray-900 text-sm">${{ number_format($sub->cost, 2) }}</span>
                         <a href="{{ route('subscriptions.edit', $sub) }}"
