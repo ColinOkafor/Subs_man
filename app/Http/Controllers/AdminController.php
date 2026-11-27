@@ -12,10 +12,7 @@ class AdminController extends Controller
     public function dashboard()
     {
         $totalUsers = User::count();
-        
-        $logPath = storage_path('logs/laravel.log');
-        $logs = file_get_contents(storage_path('logs/laravel.log'));
-        return view('admin.dashboard', compact('totalUsers', 'logs'));
+        return view('admin.dashboard', compact('totalUsers'));
     }
 
     // F7.2 - User Management 
