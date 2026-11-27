@@ -14,8 +14,7 @@ class AdminController extends Controller
         $totalUsers = User::count();
         
         $logPath = storage_path('logs/laravel.log');
-        $logs = File::exists($logPath) ? File::get($logPath) : 'No logs found.';
-
+        $logs = file_get_contents(storage_path('logs/laravel.log'));
         return view('admin.dashboard', compact('totalUsers', 'logs'));
     }
 

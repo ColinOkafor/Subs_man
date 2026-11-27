@@ -36,10 +36,6 @@
             </div>
         </div>
 
-        {{-- Log viewer --}}
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-            <h2 class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Laravel Log</h2>
-            <pre class="text-xs text-gray-600 bg-gray-50 rounded-lg p-4 overflow-auto max-h-96 whitespace-pre-wrap break-words">{{ $logs }}</pre>
-        </div>
+       
     </div>
 </x-admin-layout>
