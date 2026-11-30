@@ -1,2 +1,9 @@
 [phases.setup]
 nixPkgs = ["php84", "php84Packages.composer", "nodejs_20"]
+
+[phases.build]
+cmds = [
+    "npm install",
+    "npm install @rolldown/binding-linux-x64-gnu --no-save",
+    "npm run build"
+]
