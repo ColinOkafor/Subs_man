@@ -3,6 +3,7 @@ nixPkgs = ["php84", "php84Packages.composer", "nodejs_20", "nginx"]
 
 [phases.build]
 cmds = [
+    "composer install --no-dev --optimize-autoloader",
     "npm install",
     "npm install @rolldown/binding-linux-x64-gnu --no-save",
     "npm run build",
